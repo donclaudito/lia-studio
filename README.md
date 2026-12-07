@@ -19,6 +19,13 @@ Depois acesse <http://127.0.0.1:8788/#preproducao>.
 Também funciona aberto direto como arquivo (`index.html`), exceto o `localStorage`,
 que exige http(s) em alguns navegadores.
 
+### Windows: abrir sem instalar nada
+
+Baixe o zip, descompacte e dê dois cliques em **`Abrir-Lia-Studio.bat`**.
+Ele sobe um servidor local com o próprio PowerShell (sem instalar Python/Node),
+abre o navegador em `http://127.0.0.1:8788/#episodio` e serve o app com os MIME
+types corretos (inclusive para instalar como PWA). Feche a janela para encerrar.
+
 ## Rotas
 
 | Rota | Tela |
