@@ -1,0 +1,13 @@
+# dependências de teste local
+.testenv/
+node_modules/
+npm-debug.log*
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# editores
+.vscode/
+.idea/
+*.swp
