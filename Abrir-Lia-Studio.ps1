@@ -43,7 +43,8 @@ if (-not $servidor) {
     exit 1
 }
 
-$url = 'http://127.0.0.1:' + $porta + '/#episodio'
+# usa 'localhost' (e nao 127.0.0.1): evita cache/service worker antigo desse endereco
+$url = 'http://localhost:' + $porta + '/#episodio'
 
 Write-Host ''
 Write-Host '  ==========================================' -ForegroundColor DarkCyan
@@ -53,6 +54,8 @@ Write-Host ('   Pasta.....: ' + $raiz)
 Write-Host ('   Endereco..: ' + $url)
 Write-Host ''
 Write-Host '   Feche esta janela (ou Ctrl+C) para parar.' -ForegroundColor DarkGray
+Write-Host '   Se a pagina abrir errada (outro app em cache), use Ctrl+Shift+R' -ForegroundColor DarkGray
+Write-Host '   ou limpe os dados do site. Aqui nao existe /api: so arquivos.' -ForegroundColor DarkGray
 Write-Host ''
 
 if ($env:LIA_NO_BROWSER -ne '1') {
@@ -135,8 +138,11 @@ while ($true) {
         $caminho = $partes[1]
 
         if ($metodo -ne 'GET' -and $metodo -ne 'HEAD') {
-            $corpo = [System.Text.Encoding]::UTF8.GetBytes('Metodo nao suportado')
-            Responder $stream $metodo 400 'text/plain; charset=utf-8' $corpo
+            $corpo = [System.Text.Encoding]::UTF8.GetBytes(
+                'Este servidor entrega apenas arquivos (GET). ' +
+                'A rota ' + $caminho + ' nao existe aqui: para usar /api, rode o servidor do proprio app.')
+            Responder $stream $metodo 405 'text/plain; charset=utf-8' $corpo
+            Write-Host ('  405  ' + $metodo + ' ' + $caminho) -ForegroundColor DarkYellow
             $cliente.Close()
             continue
         }
