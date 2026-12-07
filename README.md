@@ -1,10 +1,11 @@
 # Lia Studio
 
-Estúdio de pré-produção audiovisual no navegador. Organiza roteiro, decupagem técnica,
-storyboard, elenco, locações, cronograma de diárias e checklist — tudo em um só projeto,
-salvo no próprio navegador.
+Estúdio de pré-produção audiovisual no navegador. Organiza episódios, roteiro, decupagem
+técnica, storyboard, elenco, locações, cronograma de diárias e checklist — tudo em um só
+projeto, salvo no próprio navegador.
 
 Aplicação estática (HTML + CSS + JavaScript puro), sem build e sem dependências.
+Instalável como PWA (ícone próprio no desktop).
 
 ## Como abrir
 
@@ -23,6 +24,7 @@ que exige http(s) em alguns navegadores.
 | Rota | Tela |
 | --- | --- |
 | `#inicio` | Visão geral do projeto (progresso, prazos, próximos passos) |
+| `#episodio` | Episódios da série, com status, cenas e progresso |
 | `#preproducao` | Pré-produção — abre no roteiro |
 | `#preproducao/roteiro` | Cenas com status, duração, descrição e locação |
 | `#preproducao/decupagem` | Tabela editável de plano, ângulo, movimento, lente e áudio |
@@ -37,6 +39,7 @@ que exige http(s) em alguns navegadores.
 ## O que dá para fazer
 
 - Criar vários projetos (o projeto ativo aparece na barra lateral).
+- Dividir o projeto em episódios, cada um com status, prazo e suas cenas.
 - Criar, editar, duplicar, reordenar e excluir cenas; avançar status com um clique.
 - Decupar cada cena direto na tabela (salva ao sair do campo).
 - Montar o storyboard com ícones por quadro.
@@ -46,12 +49,27 @@ que exige http(s) em alguns navegadores.
 - Exportar o pacote completo em **Markdown** ou **JSON**.
 - Tudo persistido em `localStorage` (chave `lia-studio.v1`).
 
+## Instalar no desktop (PWA)
+
+Com o app aberto em `https://apps.clauorenstein.cloud/lia-studio/` (ou em `localhost`):
+
+1. No Chrome/Edge, clique no ícone de **instalar** na barra de endereços
+   (ou menu ⋮ → *Instalar Lia Studio*).
+2. O ícone **Lia Studio** é criado no desktop / menu de aplicativos e abre em janela própria.
+
+O `manifest.webmanifest` define nome, ícones (192, 512 e maskable) e atalhos para
+pré-produção e visão geral. O `sw.js` guarda a casca do app em cache para funcionar offline.
+
 ## Estrutura
 
 ```
-index.html   shell da aplicação
-styles.css   design system (tema escuro, responsivo)
-app.js       estado, rotas, telas, modais e exportação
+index.html            shell da aplicação
+styles.css            design system (tema escuro, responsivo)
+app.js                estado, rotas, telas, modais e exportação
+manifest.webmanifest  metadados da PWA
+sw.js                 service worker (cache / offline)
+icon-*.png            ícones do app (192, 512, maskable, 180)
+tools/gerar-icones.py gerador dos ícones, sem dependências
 ```
 
 ## Deploy no painel

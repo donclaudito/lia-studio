@@ -196,6 +196,44 @@ ul{margin:0;padding:0;list-style:none}
 .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
 .bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease}
 
+/* ---------- episódios ---------- */
+.ep-list{display:flex;flex-direction:column;gap:16px}
+.ep{padding:18px 20px}
+.ep-head{display:flex;gap:14px;align-items:flex-start}
+.ep-num{
+  flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;color:#cdc2ff;
+  background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.35);
+  padding:6px 9px;border-radius:9px;margin-top:2px;
+}
+.ep-title-wrap{min-width:0;flex:1}
+.ep-title-wrap h3{font-size:16.5px}
+.ep-title-wrap p{font-size:13px;color:var(--dim);margin-top:4px;max-width:72ch}
+.ep-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ep-meta{display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}
+.ep-scenes{
+  display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:12px;
+  overflow:hidden;background:rgba(0,0,0,.12);
+}
+.ep-scene{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;
+  padding:9px 12px;background:transparent;border:0;border-bottom:1px solid var(--line-soft);
+  color:var(--txt);text-align:left;font:inherit;cursor:pointer;width:100%;
+}
+.ep-scene:last-child{border-bottom:0}
+.ep-scene:hover{background:rgba(255,255,255,.035)}
+.ep-scene .n{font-size:11.5px;font-weight:700;color:#d8d0ff}
+.ep-scene .t{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-scene .m{font-size:11.5px;color:var(--dim-2)}
+.ep-scene .status{pointer-events:none}
+.ep-empty{padding:16px;font-size:12.5px;color:var(--dim-2);text-align:center}
+.ep-foot{display:flex;justify-content:flex-end;margin-top:12px}
+@media (max-width:640px){
+  .ep-head{flex-wrap:wrap}
+  .ep-actions{margin-left:auto}
+  .ep-scene{grid-template-columns:26px minmax(0,1fr) auto}
+  .ep-scene .m{display:none}
+}
+
 /* ---------- tabs ---------- */
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line-soft);margin:0 0 22px;padding-bottom:1px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}

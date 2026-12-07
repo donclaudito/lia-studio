@@ -34,6 +34,8 @@ const STATUS = {
   aprovado: { label: 'Aprovado', next: 'filmado' },
   filmado: { label: 'Filmado', next: 'ideia' },
 };
+// status de episódio: mesmas chaves, rótulos de série
+const EP_STATUS = { ideia: 'Ideia', roteiro: 'Em roteiro', aprovado: 'Aprovado', filmado: 'Gravado' };
 const PLANOS = ['Geral', 'Plano médio', 'Primeiro plano', 'Close', 'Detalhe', 'Plano-sequência', 'Contra-plano'];
 const ANGULOS = ['Frontal', '3/4', 'Perfil', 'Plongée', 'Contra-plongée', 'Aéreo', 'Subjetiva'];
 const MOVIMENTOS = ['Fixo', 'Panorâmica', 'Travelling', 'Handheld', 'Dolly', 'Zoom', 'Steadicam'];
@@ -115,13 +117,18 @@ function seedProject() {
     { id: 'lc_escola', nome: 'Escola Comunitária Maré', tipo: 'Interna', endereco: 'Rua das Conchas, 120 — Centro', contato: 'Diretora Ana · (48) 98888-2020', custo: 'R$ 300 / diária', obs: 'Pátio coberto liberado após as 13h.' },
     { id: 'lc_barco', nome: 'Barco do João', tipo: 'Externa', endereco: 'Ancoradouro da Colônia Z-9', contato: 'Seu João · (48) 97777-3030', custo: 'R$ 150 / diária', obs: 'Precisa de filmagem com mar calmo — checar tábua de maré.' },
   ];
+  const episodios = [
+    { id: 'ep1', num: 1, titulo: 'A maré que ensina', sinopse: 'O cotidiano da escola comunitária visto pelas crianças da vila.', status: 'aprovado', prazo: '' },
+    { id: 'ep2', num: 2, titulo: 'Mãos de sal', sinopse: 'Seu João e o ofício da pesca que atravessa gerações.', status: 'roteiro', prazo: '' },
+    { id: 'ep3', num: 3, titulo: 'O futuro do farol', sinopse: 'Dona Zilda e o que fica para quem vem depois.', status: 'ideia', prazo: '' },
+  ];
   const cenas = [
-    { num: 1, titulo: 'Abertura — o mar ao amanhecer', descricao: 'Drone sobe devagar sobre o farol enquanto a luz nasce. Som do mar em primeiro plano.', dur: 10, status: 'aprovado', plano: 'Geral', angulo: 'Aéreo', movimento: 'Travelling', lente: '16mm', audio: 'Som ambiente + trilha suave', locacaoId: 'lc_praia', personagens: [], diaId: 'd1', visual: '🌅', nota: 'Golden hour: 5h40.' },
-    { num: 2, titulo: 'Seu João na proa', descricao: 'Ele amarra a rede e olha o horizonte. Câmera na mão, respirando com o barco.', dur: 14, status: 'aprovado', plano: 'Plano médio', angulo: '3/4', movimento: 'Handheld', lente: '35mm', audio: 'Rede, água, respiração', locacaoId: 'lc_barco', personagens: ['ch_joao'], diaId: 'd1', visual: '⛵', nota: 'Cuidar do balanço — usar gimbal.' },
-    { num: 3, titulo: 'Entrevista — Dona Zilda', descricao: 'Sentada na varanda de casa, olhando o mar. Fala sobre o primeiro dia de aula do filho.', dur: 22, status: 'roteiro', plano: 'Primeiro plano', angulo: 'Frontal', movimento: 'Fixo', lente: '85mm', audio: 'Lapela + ambiente baixo', locacaoId: 'lc_praia', personagens: ['ch_zilda'], diaId: 'd1', visual: '🎤', nota: 'Pedir versão curta da história.' },
-    { num: 4, titulo: 'Detalhes — mãos e redes', descricao: 'Mãos que trabalham: nós, cordas, conchas, cadernos.', dur: 8, status: 'ideia', plano: 'Detalhe', angulo: 'Frontal', movimento: 'Fixo', lente: '135mm', audio: 'Som direto', locacaoId: 'lc_barco', personagens: ['ch_joao'], diaId: 'd1', visual: '🎣', nota: 'Pedir mãos de três gerações.' },
-    { num: 5, titulo: 'A escola da maré', descricao: 'Crianças correm pelo pátio; professores abrem mapas. Luz da tarde atravessa a janela.', dur: 16, status: 'roteiro', plano: 'Plano-sequência', angulo: 'Frontal', movimento: 'Steadicam', lente: '24mm', audio: 'Risadas + sino', locacaoId: 'lc_escola', personagens: [], diaId: 'd2', visual: '🏫', nota: 'Autorização dos pais ok?' },
-    { num: 6, titulo: 'Encerramento — mergulho', descricao: 'Crianças saltam do barco em câmera lenta; corte para preto com o nome do projeto.', dur: 12, status: 'ideia', plano: 'Geral', angulo: 'Contra-plongée', movimento: 'Câmera lenta', lente: '24mm', audio: 'Trilha em crescendo', locacaoId: 'lc_praia', personagens: ['ch_zilda'], diaId: 'd2', visual: '🌊', nota: 'Precisa de câmera 120fps.' },
+    { num: 1, episodioId: 'ep1', titulo: 'Abertura — o mar ao amanhecer', descricao: 'Drone sobe devagar sobre o farol enquanto a luz nasce. Som do mar em primeiro plano.', dur: 10, status: 'aprovado', plano: 'Geral', angulo: 'Aéreo', movimento: 'Travelling', lente: '16mm', audio: 'Som ambiente + trilha suave', locacaoId: 'lc_praia', personagens: [], diaId: 'd1', visual: '🌅', nota: 'Golden hour: 5h40.' },
+    { num: 2, episodioId: 'ep2', titulo: 'Seu João na proa', descricao: 'Ele amarra a rede e olha o horizonte. Câmera na mão, respirando com o barco.', dur: 14, status: 'aprovado', plano: 'Plano médio', angulo: '3/4', movimento: 'Handheld', lente: '35mm', audio: 'Rede, água, respiração', locacaoId: 'lc_barco', personagens: ['ch_joao'], diaId: 'd1', visual: '⛵', nota: 'Cuidar do balanço — usar gimbal.' },
+    { num: 3, episodioId: 'ep3', titulo: 'Entrevista — Dona Zilda', descricao: 'Sentada na varanda de casa, olhando o mar. Fala sobre o primeiro dia de aula do filho.', dur: 22, status: 'roteiro', plano: 'Primeiro plano', angulo: 'Frontal', movimento: 'Fixo', lente: '85mm', audio: 'Lapela + ambiente baixo', locacaoId: 'lc_praia', personagens: ['ch_zilda'], diaId: 'd1', visual: '🎤', nota: 'Pedir versão curta da história.' },
+    { num: 4, episodioId: 'ep2', titulo: 'Detalhes — mãos e redes', descricao: 'Mãos que trabalham: nós, cordas, conchas, cadernos.', dur: 8, status: 'ideia', plano: 'Detalhe', angulo: 'Frontal', movimento: 'Fixo', lente: '135mm', audio: 'Som direto', locacaoId: 'lc_barco', personagens: ['ch_joao'], diaId: 'd1', visual: '🎣', nota: 'Pedir mãos de três gerações.' },
+    { num: 5, episodioId: 'ep1', titulo: 'A escola da maré', descricao: 'Crianças correm pelo pátio; professores abrem mapas. Luz da tarde atravessa a janela.', dur: 16, status: 'roteiro', plano: 'Plano-sequência', angulo: 'Frontal', movimento: 'Steadicam', lente: '24mm', audio: 'Risadas + sino', locacaoId: 'lc_escola', personagens: [], diaId: 'd2', visual: '🏫', nota: 'Autorização dos pais ok?' },
+    { num: 6, episodioId: 'ep3', titulo: 'Encerramento — mergulho', descricao: 'Crianças saltam do barco em câmera lenta; corte para preto com o nome do projeto.', dur: 12, status: 'ideia', plano: 'Geral', angulo: 'Contra-plongée', movimento: 'Câmera lenta', lente: '24mm', audio: 'Trilha em crescendo', locacaoId: 'lc_praia', personagens: ['ch_zilda'], diaId: 'd2', visual: '🌊', nota: 'Precisa de câmera 120fps.' },
   ];
 
   return {
@@ -134,6 +141,7 @@ function seedProject() {
     sinopse: 'Um retrato do cotidiano de pescadores e crianças de uma comunidade costeira que transforma o mar em sala de aula.',
     criadoEm: new Date().toISOString(),
     cenas,
+    episodios,
     personagens: elenco,
     locacoes: locais,
     dias: [
@@ -148,13 +156,33 @@ let state = null;
 
 // Garante que todo registro tenha id (também corrige dados antigos salvos).
 function ensureIds(proj) {
-  const tabelas = { cenas: 'cn', personagens: 'ch', locacoes: 'lc', dias: 'd', checklist: 'ck' };
+  migrarEpisodios(proj);
+  const tabelas = { cenas: 'cn', episodios: 'ep', personagens: 'ch', locacoes: 'lc', dias: 'd', checklist: 'ck' };
   Object.keys(tabelas).forEach((k) => {
     if (!Array.isArray(proj[k])) proj[k] = [];
     proj[k].forEach((x) => { if (!x.id) x.id = uid(tabelas[k]); });
   });
-  (proj.cenas || []).forEach((c) => { if (!Array.isArray(c.personagens)) c.personagens = []; });
+  (proj.cenas || []).forEach((c) => {
+    if (!Array.isArray(c.personagens)) c.personagens = [];
+    if (c.episodioId == null) c.episodioId = '';
+  });
   return proj;
+}
+
+// Projetos salvos antes da tela de episódios ganham os episódios do demo.
+function migrarEpisodios(proj) {
+  if (Array.isArray(proj.episodios)) return;
+  if (proj.id === 'p_demo' && (proj.cenas || []).length) {
+    proj.episodios = [
+      { id: 'ep1', num: 1, titulo: 'A maré que ensina', sinopse: 'O cotidiano da escola comunitária visto pelas crianças da vila.', status: 'aprovado', prazo: '' },
+      { id: 'ep2', num: 2, titulo: 'Mãos de sal', sinopse: 'Seu João e o ofício da pesca que atravessa gerações.', status: 'roteiro', prazo: '' },
+      { id: 'ep3', num: 3, titulo: 'O futuro do farol', sinopse: 'Dona Zilda e o que fica para quem vem depois.', status: 'ideia', prazo: '' },
+    ];
+    const mapa = { 1: 'ep1', 2: 'ep2', 3: 'ep3', 4: 'ep2', 5: 'ep1', 6: 'ep3' };
+    (proj.cenas || []).forEach((c) => { if (!c.episodioId) c.episodioId = mapa[c.num] || 'ep1'; });
+  } else {
+    proj.episodios = [];
+  }
 }
 
 function loadState() {
@@ -195,6 +223,7 @@ function parseRoute() {
   const raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).trim();
   const [a, b] = raw.split('/');
   if (!a || a === 'inicio') return { view: 'inicio' };
+  if (a === 'episodio') return { view: 'episodio' };
   if (a === 'preproducao') {
     const tab = TABS.some((t) => t.id === b) ? b : 'roteiro';
     return { view: 'preproducao', tab };
@@ -234,6 +263,7 @@ function renderSidebar(route) {
   const p = project();
   const nav = [
     { id: 'inicio', label: 'Visão geral', icon: 'grid', hash: '#inicio' },
+    { id: 'episodio', label: 'Episódios', icon: 'film', hash: '#episodio', count: p.episodios.length },
     { id: 'preproducao', label: 'Pré-produção', icon: 'layers', hash: '#preproducao', count: p.cenas.length },
     { id: 'producao', label: 'Produção', icon: 'clapper', hash: '#producao', count: p.dias.length },
     { id: 'posproducao', label: 'Pós-produção', icon: 'sparkles', hash: '#posproducao' },
@@ -279,6 +309,7 @@ function renderSidebar(route) {
 
 function renderTopbar(route, p) {
   const where = route.view === 'inicio' ? 'Visão geral'
+    : route.view === 'episodio' ? 'Episódios'
     : route.view === 'preproducao' ? 'Pré-produção'
     : route.view === 'producao' ? 'Produção' : 'Pós-produção';
   return `
@@ -298,6 +329,7 @@ function renderTopbar(route, p) {
 
 function renderView(route, p) {
   if (route.view === 'inicio') return viewInicio(p);
+  if (route.view === 'episodio') return viewEpisodios(p);
   if (route.view === 'producao') return viewProducao(p);
   if (route.view === 'posproducao') return viewPos(p);
   return viewPre(route.tab, p);
@@ -416,6 +448,80 @@ function viewInicio(p) {
   </div>`;
 }
 
+/* ------------------------------------------------------------------ episódios */
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function viewEpisodios(p) {
+  const eps = p.episodios.slice().sort((a, b) => a.num - b.num);
+  const total = p.cenas.length;
+  const prontas = p.cenas.filter((c) => c.status === 'aprovado' || c.status === 'filmado').length;
+  const pct = total ? Math.round((prontas / total) * 100) : 0;
+
+  return `
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Episódios</h1>
+      <p class="page-sub">A série em blocos: cada episódio com status, cenas e andamento do roteiro.</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip">${eps.length} episódio${eps.length === 1 ? '' : 's'} · ${pct}% do roteiro pronto</span>
+    <button class="btn btn-primary" data-act="new-episodio">${icon('plus')} Novo episódio</button>
+  </div>
+
+  ${eps.length ? `<div class="ep-list">
+    ${eps.map((ep) => {
+      const cenas = p.cenas.filter((c) => c.episodioId === ep.id);
+      const dur = cenas.reduce((s, c) => s + (Number(c.dur) || 0), 0);
+      const ok = cenas.filter((c) => c.status === 'aprovado' || c.status === 'filmado').length;
+      const pctEp = cenas.length ? Math.round((ok / cenas.length) * 100) : 0;
+      return `<article class="ep card">
+        <div class="ep-head">
+          <div class="ep-num">EP ${pad2(ep.num)}</div>
+          <div class="ep-title-wrap">
+            <h3>${esc(ep.titulo)}</h3>
+            <p>${esc(ep.sinopse || 'Sem sinopse ainda.')}</p>
+          </div>
+          <div class="ep-actions">
+            <button class="status" data-status="${ep.status}" data-act="cycle-ep" data-id="${esc(ep.id)}" title="Clique para avançar o status">
+              <span class="sdot"></span>${esc(EP_STATUS[ep.status] || ep.status)}
+            </button>
+            <button class="btn btn-sm btn-icon btn-ghost" data-act="edit-episodio" data-id="${esc(ep.id)}" aria-label="Editar episódio">${icon('pencil')}</button>
+            <button class="btn btn-sm btn-icon btn-ghost" data-act="del-episodio" data-id="${esc(ep.id)}" aria-label="Excluir episódio">${icon('trash')}</button>
+          </div>
+        </div>
+
+        <div class="ep-meta">
+          <span class="chip">${cenas.length} cena${cenas.length === 1 ? '' : 's'}</span>
+          <span class="chip">${fmtDur(dur)}</span>
+          <span class="chip">${ok}/${cenas.length} prontas</span>
+          ${ep.prazo ? `<span class="chip">${icon('calendar')} ${dateBR(ep.prazo)}</span>` : ''}
+          <div class="bar" style="flex:1;min-width:110px"><i style="width:${pctEp}%"></i></div>
+          <span class="muted" style="font-size:12px">${pctEp}%</span>
+        </div>
+
+        ${cenas.length ? `<div class="ep-scenes">
+          ${cenas.map((c) => `
+            <button class="ep-scene" data-act="edit-scene" data-id="${esc(c.id)}" aria-label="Editar cena ${esc(c.titulo)}">
+              <span class="n">${pad2(c.num)}</span>
+              <span class="t">${esc(c.titulo)}</span>
+              <span class="status" data-status="${c.status}"><span class="sdot"></span>${STATUS[c.status].label}</span>
+              <span class="m">${fmtDur(c.dur)}</span>
+            </button>`).join('')}
+        </div>` : `<div class="ep-empty">Nenhuma cena neste episódio ainda.</div>`}
+
+        <div class="ep-foot">
+          <button class="btn btn-sm" data-act="new-scene-ep" data-ep="${esc(ep.id)}">${icon('plus')} Cena neste episódio</button>
+        </div>
+      </article>`;
+    }).join('')}
+  </div>` : `<div class="empty">
+    <div class="big">🎞️</div>
+    <h4>Nenhum episódio ainda</h4>
+    <p>Divida o projeto em episódios para acompanhar roteiro, status e cenas de cada bloco da série.</p>
+    <button class="btn btn-primary" data-act="new-episodio">${icon('plus')} Criar primeiro episódio</button>
+  </div>`}`;
+}
+
 /* ------------------------------------------------------------------ pré-produção */
 function viewPre(tab, p) {
   return `
@@ -457,6 +563,10 @@ let roteiroFilter = 'todas';
 function tabRoteiro(p) {
   const list = p.cenas.filter((c) => roteiroFilter === 'todas' || c.status === roteiroFilter);
   const locNome = (id) => (p.locacoes.find((l) => l.id === id) || {}).nome || '';
+  const epNome = (id) => {
+    const e = p.episodios.find((x) => x.id === id);
+    return e ? `EP ${pad2(e.num)}` : '';
+  };
   return `
   <div class="filter-row">
     ${['todas', 'ideia', 'roteiro', 'aprovado', 'filmado'].map((f) => `
@@ -479,6 +589,7 @@ function tabRoteiro(p) {
         <p class="scene-desc">${esc(c.descricao || 'Sem descrição.')}</p>
         <div class="scene-meta">
           <span class="chip">${fmtDur(c.dur)}</span>
+          ${epNome(c.episodioId) ? `<span class="chip accent">${icon('film')} ${esc(epNome(c.episodioId))}</span>` : ''}
           ${c.plano ? `<span class="chip">${esc(c.plano)}</span>` : ''}
           ${locNome(c.locacaoId) ? `<span class="chip">${icon('pin')} ${esc(locNome(c.locacaoId))}</span>` : ''}
           ${pessoas.length ? `<span class="chip">${icon('users')} ${esc(pessoas.join(', '))}</span>` : ''}
@@ -899,9 +1010,37 @@ function handleAction(act, ds) {
     case 'new-project': return formProject(null);
     case 'edit-project': return formProject(p);
     case 'new-scene': return formScene(p, null);
+    case 'new-scene-ep': return formScene(p, null, { episodioId: ds.ep });
     case 'edit-scene': {
       const c = p.cenas.find((x) => x.id === ds.id);
       if (c) formScene(p, c);
+      return;
+    }
+    case 'new-episodio': return formEpisodio(p, null);
+    case 'edit-episodio': {
+      const e = p.episodios.find((x) => x.id === ds.id);
+      if (e) formEpisodio(p, e);
+      return;
+    }
+    case 'del-episodio': {
+      const e = p.episodios.find((x) => x.id === ds.id);
+      if (!e) return;
+      if (!confirm(`Excluir o episódio "${e.titulo}"? As cenas dele ficam sem episódio.`)) return;
+      update((pp) => {
+        pp.episodios = pp.episodios.filter((x) => x.id !== ds.id);
+        pp.cenas.forEach((c) => { if (c.episodioId === ds.id) c.episodioId = ''; });
+      });
+      toast('Episódio excluído');
+      return;
+    }
+    case 'cycle-ep': {
+      const e = p.episodios.find((x) => x.id === ds.id);
+      if (!e) return;
+      update((pp) => {
+        const s = pp.episodios.find((x) => x.id === ds.id);
+        s.status = STATUS[s.status] ? STATUS[s.status].next : 'ideia';
+      });
+      toast('Episódio: ' + EP_STATUS[project().episodios.find((x) => x.id === ds.id).status]);
       return;
     }
     case 'cycle-status': {
@@ -1043,14 +1182,43 @@ function seedEmpty(data) {
     id: uid('p'),
     ...data,
     criadoEm: new Date().toISOString(),
-    cenas: [], personagens: [], locacoes: [], dias: [],
+    cenas: [], episodios: [], personagens: [], locacoes: [], dias: [],
     checklist: [],
   };
 }
 
-function formScene(p, c) {
+function formEpisodio(p, e) {
+  const maiorNum = p.episodios.reduce((m, x) => Math.max(m, Number(x.num) || 0), 0);
+  modalForm({
+    title: e ? 'Editar episódio' : 'Novo episódio',
+    submitLabel: e ? 'Salvar episódio' : 'Criar episódio',
+    fields: [
+      { name: 'num', label: 'Número do episódio', type: 'number', min: 1 },
+      { name: 'titulo', label: 'Título', placeholder: 'Ex.: A maré que ensina' },
+      { name: 'status', label: 'Status', type: 'select', options: Object.keys(EP_STATUS).map((k) => ({ value: k, label: EP_STATUS[k] })) },
+      { name: 'prazo', label: 'Prazo (opcional)', type: 'date' },
+      { name: 'sinopse', label: 'Sinopse', type: 'textarea', rows: 2, placeholder: 'Do que trata este episódio?' },
+    ],
+    values: e || { num: maiorNum + 1, status: 'ideia', prazo: '', sinopse: '' },
+    onSubmit: (data) => {
+      if (!data.titulo.trim()) { toast('Informe o título do episódio.'); return; }
+      data.num = Number(data.num) || maiorNum + 1;
+      if (e) {
+        update((pp) => { const s = pp.episodios.find((x) => x.id === e.id); Object.assign(s, data); });
+        toast('Episódio salvo');
+      } else {
+        update((pp) => pp.episodios.push({ id: uid('ep'), ...data }));
+        toast('Episódio criado');
+      }
+    },
+  });
+}
+
+function formScene(p, c, preset = {}) {
   const pessoasOpt = p.personagens.map((x) => ({ value: x.id, label: x.nome }));
   const locOpt = [{ value: '', label: '—' }, ...p.locacoes.map((l) => ({ value: l.id, label: l.nome }))];
+  const epOpt = [{ value: '', label: '—' }, ...p.episodios.slice().sort((a, b) => a.num - b.num)
+    .map((e) => ({ value: e.id, label: `EP ${pad2(e.num)} · ${e.titulo}` }))];
   modalForm({
     title: c ? 'Editar cena' : 'Nova cena',
     wide: true,
@@ -1060,6 +1228,7 @@ function formScene(p, c) {
       { name: 'descricao', label: 'Descrição / ação', type: 'textarea', placeholder: 'O que acontece no quadro?' },
       { name: 'dur', label: 'Duração (s)', type: 'number', min: 1 },
       { name: 'status', label: 'Status', type: 'select', options: Object.keys(STATUS).map((k) => ({ value: k, label: STATUS[k].label })) },
+      { name: 'episodioId', label: 'Episódio', type: 'select', options: epOpt },
       { name: 'locacaoId', label: 'Locação', type: 'select', options: locOpt },
       { name: 'visual', label: 'Ícone do storyboard', type: 'select', options: VISUAIS.map((v) => ({ value: v, label: v })) },
       { name: 'plano', label: 'Plano', type: 'select', options: PLANOS },
@@ -1073,7 +1242,7 @@ function formScene(p, c) {
     ],
     values: c || {
       dur: 10, status: 'ideia', visual: '🎬', plano: 'Plano médio', angulo: 'Frontal',
-      movimento: 'Fixo', lente: '35mm', personagens: [],
+      movimento: 'Fixo', lente: '35mm', personagens: [], episodioId: '', ...preset,
     },
     onSubmit: (data) => {
       if (!data.titulo.trim()) { toast('Informe o título da cena.'); return; }
@@ -1194,7 +1363,16 @@ function exportarMarkdown(p) {
     if (l.custo) linhas.push(`  - Custo: ${l.custo}`);
     if (l.obs) linhas.push(`  - Obs.: ${l.obs}`);
   });
-  linhas.push('', '## Roteiro & decupagem', '');
+  linhas.push('', '## Episódios', '');
+  p.episodios.slice().sort((a, b) => a.num - b.num).forEach((ep) => {
+    const cenasEp = p.cenas.filter((c) => c.episodioId === ep.id);
+    linhas.push(`### EP ${pad2(ep.num)} · ${ep.titulo} — ${EP_STATUS[ep.status] || ep.status}`);
+    if (ep.sinopse) linhas.push('', ep.sinopse);
+    if (ep.prazo) linhas.push('', `**Prazo:** ${dateBR(ep.prazo)}`);
+    cenasEp.forEach((c) => linhas.push(`- [ ] ${pad2(c.num)} · ${c.titulo} (${fmtDur(c.dur)}, ${STATUS[c.status].label})`));
+    linhas.push('');
+  });
+  linhas.push('## Roteiro & decupagem', '');
   linhas.push('| # | Cena | Dur. | Plano | Ângulo | Movimento | Locação | Status |');
   linhas.push('|---|------|------|------|------|------|------|------|');
   const nomeLoc = (id) => (p.locacoes.find((l) => l.id === id) || {}).nome || '';
@@ -1333,3 +1511,10 @@ window.addEventListener('beforeunload', () => persist());
 loadState();
 if (!location.hash) location.replace('#inicio');
 render();
+
+// PWA: registra o service worker quando servido por http(s)
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* segue sem PWA */ });
+  });
+}

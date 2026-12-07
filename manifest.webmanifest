@@ -1,0 +1,23 @@
+{
+  "name": "Lia Studio — pré-produção audiovisual",
+  "short_name": "Lia Studio",
+  "description": "Roteiro, decupagem, storyboard, elenco, locações, episódios e cronograma do seu projeto audiovisual.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./#episodio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["productivity", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pré-produção", "url": "./#preproducao", "description": "Roteiro e decupagem" },
+    { "name": "Visão geral", "url": "./#inicio", "description": "Progresso do projeto" }
+  ]
+}
