@@ -76,6 +76,8 @@ const icon = (name) => {
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     external: '<path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
     box: '<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
   }[name] || '';
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 };
@@ -108,9 +110,9 @@ function seedProject() {
   const d2 = new Date(hoje.getTime() + 26 * 86400000);
 
   const elenco = [
-    { id: 'ch_zilda', nome: 'Dona Zilda', papel: 'Protagonista', descricao: 'Pescadora há 42 anos, lidera a associação de marisqueiras.', arco: 'Do cansaço à esperança: vê a escola do filho virar futuro da comunidade.', refs: 'Voz rouca, olhar firme, mãos marcadas pelo sal.' },
-    { id: 'ch_joao', nome: 'Seu João', papel: 'Coadjuvante', descricao: 'Pescador de 63 anos, guardião do barco e das histórias do mar.', arco: 'Aprende a ensinar o ofício para as crianças.', refs: 'Camisa listrada, chapéu de palha, cachimbo apagado.' },
-    { id: 'ch_narrador', nome: 'Narrador', papel: 'Voz off', descricao: 'Voz feminina, calorosa, sem pressa.', arco: 'Presença constante, costura as cenas.', refs: 'Sem imagem; sotaque litorâneo leve.' },
+    { id: 'ch_zilda', nome: 'Dona Zilda', papel: 'Protagonista', descricao: 'Pescadora há 42 anos, lidera a associação de marisqueiras.', arco: 'Do cansaço à esperança: vê a escola do filho virar futuro da comunidade.', refs: 'Voz rouca, olhar firme, mãos marcadas pelo sal.', dna: 'Mulher, 62 anos, pele morena, cabelo grisalho preso em coque baixo, olhos castanhos, rugas marcadas, camisa floral azul desbotada, colar de conchas.', dnaTravado: true },
+    { id: 'ch_joao', nome: 'Seu João', papel: 'Coadjuvante', descricao: 'Pescador de 63 anos, guardião do barco e das histórias do mar.', arco: 'Aprende a ensinar o ofício para as crianças.', refs: 'Camisa listrada, chapéu de palha, cachimbo apagado.', dna: 'Homem, 63 anos, pele bronzeada, barba grisalha curta, chapéu de palha, camisa listrada azul e branca, cachimbo apagado.', dnaTravado: false },
+    { id: 'ch_narrador', nome: 'Narrador', papel: 'Voz off', descricao: 'Voz feminina, calorosa, sem pressa.', arco: 'Presença constante, costura as cenas.', refs: 'Sem imagem; sotaque litorâneo leve.', dna: 'Voz feminina, ~40 anos, timbre grave e caloroso, sotaque litorâneo leve; sem imagem.', dnaTravado: false },
   ];
   const locais = [
     { id: 'lc_praia', nome: 'Praia do Farol', tipo: 'Externa', endereco: 'Av. Beira-Mar, s/n — Vila do Farol', contato: 'Cap. Marcos · (48) 99999-1010', custo: 'R$ 0', obs: 'Melhor luz entre 5h40 e 7h. Areia firme perto da pedra.' },
@@ -166,7 +168,27 @@ function ensureIds(proj) {
     if (!Array.isArray(c.personagens)) c.personagens = [];
     if (c.episodioId == null) c.episodioId = '';
   });
+  migrarDNA(proj);
   return proj;
+}
+
+// DNA do personagem: descricao fixa (identidade visual) usada para manter
+// consistencia entre cenas/episodios. Pode ficar travada para nao mudar.
+const DNA_DEMO = {
+  ch_zilda: { dna: 'Mulher, 62 anos, pele morena, cabelo grisalho preso em coque baixo, olhos castanhos, rugas marcadas, camisa floral azul desbotada, colar de conchas.', travado: true },
+  ch_joao: { dna: 'Homem, 63 anos, pele bronzeada, barba grisalha curta, chapéu de palha, camisa listrada azul e branca, cachimbo apagado.', travado: false },
+  ch_narrador: { dna: 'Voz feminina, ~40 anos, timbre grave e caloroso, sotaque litorâneo leve; sem imagem.', travado: false },
+};
+
+function migrarDNA(proj) {
+  (proj.personagens || []).forEach((c) => {
+    if (typeof c.dna !== 'string') c.dna = '';
+    if (typeof c.dnaTravado !== 'boolean') c.dnaTravado = false;
+    if (!c.dna && proj.id === 'p_demo' && DNA_DEMO[c.id]) {
+      c.dna = DNA_DEMO[c.id].dna;
+      c.dnaTravado = DNA_DEMO[c.id].travado;
+    }
+  });
 }
 
 // Projetos salvos antes da tela de episódios ganham os episódios do demo.
@@ -712,6 +734,13 @@ function listaPersonagens(p) {
           <p>${esc(c.descricao || '')}</p>
           ${c.arco ? `<div class="arc">${esc(c.arco)}</div>` : ''}
           ${c.refs ? `<p class="muted" style="font-size:12.5px;margin-top:8px">Refs: ${esc(c.refs)}</p>` : ''}
+          ${c.dna ? `<div class="dna ${c.dnaTravado ? 'locked' : ''}">
+            <div class="dna-h">
+              <span>${icon(c.dnaTravado ? 'lock' : 'unlock')} DNA ${c.dnaTravado ? 'travado' : 'livre'}</span>
+              <button class="btn btn-sm btn-icon btn-ghost" data-act="copy-dna" data-id="${esc(c.id)}" title="Copiar DNA" aria-label="Copiar DNA do personagem">${icon('copy')}</button>
+            </div>
+            <p>${esc(c.dna)}</p>
+          </div>` : ''}
           <div class="person-meta">
             <span class="chip">${icon('film')} ${cenas.length} cena${cenas.length === 1 ? '' : 's'}</span>
             ${dur ? `<span class="chip">${fmtDur(dur)}</span>` : ''}
@@ -732,6 +761,7 @@ function viewPersonagem(p) {
   const total = p.personagens.length;
   const protagonistas = p.personagens.filter((c) => c.papel === 'Protagonista').length;
   const comElenco = p.cenas.filter((c) => c.personagens.length).length;
+  const travados = p.personagens.filter((c) => c.dna && c.dnaTravado).length;
   return `
   <div class="page-head">
     <div>
@@ -742,10 +772,11 @@ function viewPersonagem(p) {
     <span class="chip">${total} personagen${total === 1 ? '' : 's'}</span>
     <button class="btn btn-primary" data-act="new-personagem">${icon('plus')} Adicionar</button>
   </div>
-  <div class="grid grid-3" style="margin-bottom:18px">
+  <div class="grid grid-4" style="margin-bottom:18px">
     <div class="card stat"><span class="k">Elenco</span><span class="v">${total}</span><span class="hint">${protagonistas} protagonista${protagonistas === 1 ? '' : 's'}</span></div>
     <div class="card stat"><span class="k">Cenas com elenco</span><span class="v">${comElenco}</span><span class="hint">de ${p.cenas.length} cenas</span></div>
     <div class="card stat"><span class="k">Episódios</span><span class="v">${p.episodios.length}</span><span class="hint">na série</span></div>
+    <div class="card stat"><span class="k">DNA travado</span><span class="v">${travados}</span><span class="hint">identidade fixa</span></div>
   </div>
   ${listaPersonagens(p)}`;
 }
@@ -975,9 +1006,15 @@ function closeModal() {
   $('#modal-root').innerHTML = '';
 }
 
-function modalForm({ title, fields, values = {}, submitLabel = 'Salvar', onSubmit, wide = false }) {
+function modalForm({ title, fields, values = {}, submitLabel = 'Salvar', onSubmit, wide = false, onReady }) {
   const body = fields.map((f) => {
     const v = values[f.name] != null ? values[f.name] : (f.default != null ? f.default : '');
+    if (f.type === 'check') {
+      return `<div class="field"><label class="check-line">
+        <input type="checkbox" id="f_${f.name}" name="${f.name}" ${v ? 'checked' : ''}>
+        <span>${f.label}</span>
+      </label>${f.hint ? `<span class="hint">${f.hint}</span>` : ''}</div>`;
+    }
     if (f.type === 'textarea') {
       return `<div class="field"><label for="f_${f.name}">${f.label}</label>
         <textarea id="f_${f.name}" name="${f.name}" rows="${f.rows || 3}" placeholder="${esc(f.placeholder || '')}">${esc(v)}</textarea>
@@ -1021,12 +1058,15 @@ function modalForm({ title, fields, values = {}, submitLabel = 'Salvar', onSubmi
       const el = form.elements[f.name];
       if (!el) return;
       if (f.type === 'multi') data[f.name] = Array.from(el.selectedOptions).map((o) => o.value);
+      else if (f.type === 'check') data[f.name] = !!el.checked;
       else if (f.type === 'number') data[f.name] = Number(el.value) || 0;
       else data[f.name] = el.value;
     });
     closeModal();
     onSubmit(data);
   });
+
+  if (onReady) onReady(form);
 }
 
 /* ------------------------------------------------------------------ ações */
@@ -1134,6 +1174,25 @@ function handleAction(act, ds) {
       return;
     }
     case 'filter': roteiroFilter = ds.filter; render(); return;
+    case 'copy-dna': {
+      const c = p.personagens.find((x) => x.id === ds.id);
+      if (!c || !c.dna) return;
+      const texto = c.dna;
+      const aviso = () => toast('DNA copiado');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(aviso).catch(() => toast('Não consegui copiar'));
+      } else {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); aviso(); } catch (e) { toast('Não consegui copiar'); }
+        area.remove();
+      }
+      return;
+    }
     case 'new-personagem': return formPersonagem(p, null);
     case 'edit-personagem': {
       const c = p.personagens.find((x) => x.id === ds.id);
@@ -1317,8 +1376,21 @@ function formPersonagem(p, c) {
       { name: 'descricao', label: 'Quem é', type: 'textarea', placeholder: 'Trajetória, idade, o que quer…' },
       { name: 'arco', label: 'Arco na história', type: 'textarea', rows: 2, placeholder: 'Como o personagem muda do início ao fim?' },
       { name: 'refs', label: 'Referências de direção', placeholder: 'Tom de voz, figurino, sotaque…' },
+      { name: 'dna', label: 'DNA visual (identidade fixa)', type: 'textarea', rows: 3,
+        placeholder: 'Ex.: mulher, 62 anos, pele morena, coque grisalho, camisa floral azul…',
+        hint: 'Descrição usada para manter o personagem igual em todas as cenas e episódios.' },
+      { name: 'dnaTravado', label: 'Travar DNA (não muda até destravar)', type: 'check',
+        hint: 'Com o DNA travado, o campo acima fica bloqueado para edição.' },
     ],
-    values: c || {},
+    values: c || { dna: '', dnaTravado: false },
+    onReady: (form) => {
+      const trava = form.elements['dnaTravado'];
+      const dna = form.elements['dna'];
+      if (!trava || !dna) return;
+      const sincronizar = () => { dna.disabled = !!(c && c.dnaTravado && trava.checked); };
+      sincronizar();
+      trava.addEventListener('change', sincronizar);
+    },
     onSubmit: (data) => {
       if (!data.nome.trim()) { toast('Informe o nome.'); return; }
       if (c) {
@@ -1403,6 +1475,7 @@ function exportarMarkdown(p) {
     if (c.descricao) linhas.push(c.descricao, '');
     if (c.arco) linhas.push(`**Arco:** ${c.arco}`, '');
     if (c.refs) linhas.push(`**Refs:** ${c.refs}`, '');
+    if (c.dna) linhas.push(`**DNA${c.dnaTravado ? ' (travado)' : ''}:** ${c.dna}`, '');
   });
   linhas.push('## Locações', '');
   p.locacoes.forEach((l) => {

@@ -49,6 +49,7 @@ types corretos (inclusive para instalar como PWA). Feche a janela para encerrar.
 - Criar vários projetos (o projeto ativo aparece na barra lateral).
 - Dividir o projeto em episódios, cada um com status, prazo e suas cenas.
 - Página de personagens com as cenas, a duração e os episódios de cada um.
+- **DNA do personagem**: descrição visual fixa (identidade) que pode ser **travada** para não mudar entre cenas/episódios, com botão para copiar o DNA.
 - Criar, editar, duplicar, reordenar e excluir cenas; avançar status com um clique.
 - Decupar cada cena direto na tabela (salva ao sair do campo).
 - Montar o storyboard com ícones por quadro.
@@ -57,6 +58,14 @@ types corretos (inclusive para instalar como PWA). Feche a janela para encerrar.
 - Checklist por fase, com progresso.
 - Exportar o pacote completo em **Markdown** ou **JSON**.
 - Tudo persistido em `localStorage` (chave `lia-studio.v1`).
+
+## DNA do personagem
+
+Cada personagem tem um campo **DNA visual** — a descrição fixa usada para mantê-lo
+igual em todas as cenas e episódios (ex.: “mulher, 62 anos, pele morena, coque grisalho,
+camisa floral azul”). Ao marcar **Travar DNA**, o campo fica bloqueado: para editar,
+é preciso destravar (o ícone de cadeado no cartão mostra o estado). O botão de copiar
+leva o DNA pronto para usar em prompts de geração de imagem.
 
 ## Instalar no desktop (PWA)
 

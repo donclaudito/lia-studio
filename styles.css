@@ -465,3 +465,15 @@ select.t-in{appearance:none;background-image:linear-gradient(45deg,transparent 5
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- DNA do personagem ---------- */
+.dna{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02)}
+.dna.locked{border-style:solid;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.dna-h{display:flex;align-items:center;gap:6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim-2);font-weight:700}
+.dna.locked .dna-h{color:#86efac}
+.dna-h svg{width:13px;height:13px}
+.dna-h .btn{margin-left:auto;padding:2px 4px}
+.dna-h .btn svg{width:14px;height:14px}
+.dna p{font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.45}
+.check-line{display:flex;align-items:center;gap:9px;font-size:13.5px;cursor:pointer}
+.check-line input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:none}
