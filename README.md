@@ -57,7 +57,7 @@ Com o app aberto em `https://apps.clauorenstein.cloud/lia-studio/` (ou em `local
    (ou menu ⋮ → *Instalar Lia Studio*).
 2. O ícone **Lia Studio** é criado no desktop / menu de aplicativos e abre em janela própria.
 
-O `manifest.webmanifest` define nome, ícones (192, 512 e maskable) e atalhos para
+O `manifest.json` define nome, ícones (192, 512 e maskable) e atalhos para
 pré-produção e visão geral. O `sw.js` guarda a casca do app em cache para funcionar offline.
 
 ## Estrutura
@@ -66,7 +66,7 @@ pré-produção e visão geral. O `sw.js` guarda a casca do app em cache para fu
 index.html            shell da aplicação
 styles.css            design system (tema escuro, responsivo)
 app.js                estado, rotas, telas, modais e exportação
-manifest.webmanifest  metadados da PWA
+manifest.json  metadados da PWA
 sw.js                 service worker (cache / offline)
 icon-*.png            ícones do app (192, 512, maskable, 180)
 tools/gerar-icones.py gerador dos ícones, sem dependências

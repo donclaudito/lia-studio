@@ -2,13 +2,13 @@
    Estratégia: rede primeiro, cache como reserva (funciona offline depois da 1ª visita). */
 'use strict';
 
-const CACHE = 'lia-studio-v3';
+const CACHE = 'lia-studio-v4';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './manifest.webmanifest',
+  './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './icon-180.png',
