@@ -224,6 +224,7 @@ function parseRoute() {
   const [a, b] = raw.split('/');
   if (!a || a === 'inicio') return { view: 'inicio' };
   if (a === 'episodio') return { view: 'episodio' };
+  if (a === 'personagem' || a === 'personagens' || a === 'elenco') return { view: 'personagem' };
   if (a === 'preproducao') {
     const tab = TABS.some((t) => t.id === b) ? b : 'roteiro';
     return { view: 'preproducao', tab };
@@ -264,6 +265,7 @@ function renderSidebar(route) {
   const nav = [
     { id: 'inicio', label: 'Visão geral', icon: 'grid', hash: '#inicio' },
     { id: 'episodio', label: 'Episódios', icon: 'film', hash: '#episodio', count: p.episodios.length },
+    { id: 'personagem', label: 'Personagens', icon: 'users', hash: '#personagem', count: p.personagens.length },
     { id: 'preproducao', label: 'Pré-produção', icon: 'layers', hash: '#preproducao', count: p.cenas.length },
     { id: 'producao', label: 'Produção', icon: 'clapper', hash: '#producao', count: p.dias.length },
     { id: 'posproducao', label: 'Pós-produção', icon: 'sparkles', hash: '#posproducao' },
@@ -281,7 +283,7 @@ function renderSidebar(route) {
     <nav class="nav">
       <div class="nav-label">Estúdio</div>
       ${nav.map((n) => `
-        <a class="nav-item" href="${n.hash}" data-act="nav" ${route.view === n.id ? 'aria-current="page"' : ''}>
+        <a class="nav-item" href="${n.hash}" data-act="nav" data-hash="${n.hash}" ${route.view === n.id ? 'aria-current="page"' : ''}>
           <span class="ico">${icon(n.icon)}</span>
           <span>${n.label}</span>
           ${n.count != null ? `<span class="count">${n.count}</span>` : ''}
@@ -310,6 +312,7 @@ function renderSidebar(route) {
 function renderTopbar(route, p) {
   const where = route.view === 'inicio' ? 'Visão geral'
     : route.view === 'episodio' ? 'Episódios'
+    : route.view === 'personagem' ? 'Personagens'
     : route.view === 'preproducao' ? 'Pré-produção'
     : route.view === 'producao' ? 'Produção' : 'Pós-produção';
   return `
@@ -330,6 +333,7 @@ function renderTopbar(route, p) {
 function renderView(route, p) {
   if (route.view === 'inicio') return viewInicio(p);
   if (route.view === 'episodio') return viewEpisodios(p);
+  if (route.view === 'personagem') return viewPersonagem(p);
   if (route.view === 'producao') return viewProducao(p);
   if (route.view === 'posproducao') return viewPos(p);
   return viewPre(route.tab, p);
@@ -684,8 +688,23 @@ function tabPersonagens(p) {
     <div class="spacer"></div>
     <button class="btn btn-primary" data-act="new-personagem">${icon('plus')} Adicionar</button>
   </div>
-  ${p.personagens.length ? `<div class="grid grid-2">
-    ${p.personagens.map((c) => `
+  ${listaPersonagens(p)}`;
+}
+
+function listaPersonagens(p) {
+  if (!p.personagens.length) {
+    return `<div class="empty"><div class="big">👥</div><h4>Nenhum personagem</h4><p>Cadastre protagonistas, coadjuvantes e narração com referências de tom e visual.</p><button class="btn btn-primary" data-act="new-personagem">${icon('plus')} Adicionar personagem</button></div>`;
+  }
+  return `<div class="grid grid-2">
+    ${p.personagens.map((c) => {
+      const cenas = p.cenas.filter((s) => s.personagens.includes(c.id));
+      const eps = [];
+      cenas.forEach((s) => {
+        const e = p.episodios.find((x) => x.id === s.episodioId);
+        if (e && !eps.some((x) => x.id === e.id)) eps.push(e);
+      });
+      const dur = cenas.reduce((t, s) => t + (Number(s.dur) || 0), 0);
+      return `
       <div class="person">
         <div class="avatar">${esc(iniciais(c.nome))}</div>
         <div style="min-width:0">
@@ -693,13 +712,42 @@ function tabPersonagens(p) {
           <p>${esc(c.descricao || '')}</p>
           ${c.arco ? `<div class="arc">${esc(c.arco)}</div>` : ''}
           ${c.refs ? `<p class="muted" style="font-size:12.5px;margin-top:8px">Refs: ${esc(c.refs)}</p>` : ''}
+          <div class="person-meta">
+            <span class="chip">${icon('film')} ${cenas.length} cena${cenas.length === 1 ? '' : 's'}</span>
+            ${dur ? `<span class="chip">${fmtDur(dur)}</span>` : ''}
+            ${eps.length ? `<span class="chip accent">${eps.map((e) => 'EP ' + pad2(e.num)).join(' · ')}</span>` : ''}
+          </div>
         </div>
         <div class="edit">
           <button class="btn btn-sm btn-icon btn-ghost" data-act="edit-personagem" data-id="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">${icon('pencil')}</button>
           <button class="btn btn-sm btn-icon btn-ghost" data-act="del-personagem" data-id="${esc(c.id)}" aria-label="Excluir ${esc(c.nome)}">${icon('trash')}</button>
         </div>
-      </div>`).join('')}
-  </div>` : `<div class="empty"><div class="big">👥</div><h4>Nenhum personagem</h4><p>Cadastre protagonistas, coadjuvantes e narração com referências de tom e visual.</p><button class="btn btn-primary" data-act="new-personagem">${icon('plus')} Adicionar personagem</button></div>`}`;
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// Pagina propria de personagens (#personagem), com elenco e aparicoes.
+function viewPersonagem(p) {
+  const total = p.personagens.length;
+  const protagonistas = p.personagens.filter((c) => c.papel === 'Protagonista').length;
+  const comElenco = p.cenas.filter((c) => c.personagens.length).length;
+  return `
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Personagens</h1>
+      <p class="page-sub">Quem sustenta a história: elenco, vozes e figuração, com as cenas e episódios em que aparecem.</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip">${total} personagen${total === 1 ? '' : 's'}</span>
+    <button class="btn btn-primary" data-act="new-personagem">${icon('plus')} Adicionar</button>
+  </div>
+  <div class="grid grid-3" style="margin-bottom:18px">
+    <div class="card stat"><span class="k">Elenco</span><span class="v">${total}</span><span class="hint">${protagonistas} protagonista${protagonistas === 1 ? '' : 's'}</span></div>
+    <div class="card stat"><span class="k">Cenas com elenco</span><span class="v">${comElenco}</span><span class="hint">de ${p.cenas.length} cenas</span></div>
+    <div class="card stat"><span class="k">Episódios</span><span class="v">${p.episodios.length}</span><span class="hint">na série</span></div>
+  </div>
+  ${listaPersonagens(p)}`;
 }
 
 function iniciais(nome) {

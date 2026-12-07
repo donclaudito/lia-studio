@@ -32,6 +32,7 @@ types corretos (inclusive para instalar como PWA). Feche a janela para encerrar.
 | --- | --- |
 | `#inicio` | Visão geral do projeto (progresso, prazos, próximos passos) |
 | `#episodio` | Episódios da série, com status, cenas e progresso |
+| `#personagem` | Personagens com cenas, duração e episódios em que aparecem |
 | `#preproducao` | Pré-produção — abre no roteiro |
 | `#preproducao/roteiro` | Cenas com status, duração, descrição e locação |
 | `#preproducao/decupagem` | Tabela editável de plano, ângulo, movimento, lente e áudio |
@@ -47,6 +48,7 @@ types corretos (inclusive para instalar como PWA). Feche a janela para encerrar.
 
 - Criar vários projetos (o projeto ativo aparece na barra lateral).
 - Dividir o projeto em episódios, cada um com status, prazo e suas cenas.
+- Página de personagens com as cenas, a duração e os episódios de cada um.
 - Criar, editar, duplicar, reordenar e excluir cenas; avançar status com um clique.
 - Decupar cada cena direto na tabela (salva ao sair do campo).
 - Montar o storyboard com ícones por quadro.
