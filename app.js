@@ -274,12 +274,25 @@ function render() {
     ${renderSidebar(route)}
     <div class="main">
       ${renderTopbar(route, p)}
+      ${renderAvisoHttp()}
       <main id="view" class="view" tabindex="-1">${renderView(route, p)}</main>
     </div>`;
 
   const view = $('#view');
   if (view) view.scrollTop = 0;
   window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+// Aviso quando o app e aberto por HTTP em endereco de rede (nao-loopback).
+// O app nao guarda chaves, mas a rede pode ser hostil: mostramos o endereco seguro.
+function renderAvisoHttp() {
+  const local = ['localhost', '127.0.0.1', '::1', '[::1]'].indexOf(location.hostname) !== -1;
+  if (location.protocol !== 'http:' || local) return '';
+  return `<div class="http-alert" role="alert">
+    <strong>Conexão não segura (HTTP).</strong>
+    Use <a href="https://apps.clauorenstein.cloud/lia-studio/">https://apps.clauorenstein.cloud/lia-studio/</a>
+    — endereço com certificado válido. Evite digitar dados sensíveis nesta rede.
+  </div>`;
 }
 
 function renderSidebar(route) {
